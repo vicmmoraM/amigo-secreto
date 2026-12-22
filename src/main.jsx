@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { codificar, decodificar, sortear } from "./sorteo.js";
+import Navidad from "./Navidad.jsx";
+import "@fontsource/cinzel/latin-700.css";
+import "@fontsource/eb-garamond/latin-400.css";
+import "@fontsource/eb-garamond/latin-600.css";
+import "@fontsource/pinyon-script/latin-400.css";
 import "./estilos.css";
 
 const NOMBRES_INICIALES = ["Andrea", "Victor", "José", "Ken", "Nicole", "Armando", "Yuris", "Anthony", "Gabriel", "Jimmy"];
@@ -238,4 +243,9 @@ function App() {
   return pareja ? <Revelar key={hash} {...pareja} /> : <main className="revelar">Este link no es válido. Pide uno nuevo a quien organiza.</main>;
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <>
+    <Navidad />
+    <App />
+  </>,
+);
