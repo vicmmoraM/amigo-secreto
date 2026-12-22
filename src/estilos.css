@@ -25,9 +25,19 @@ main { position: relative; max-width: 28rem; margin: 0 auto; padding: 2rem 1.75r
     radial-gradient(circle at 0 0, rgb(226 184 87 / 0.07) 0 1.5px, transparent 2.5px) 32px 32px / 64px 64px,
     radial-gradient(ellipse 90% 80% at 50% 38%, #174a38 0%, #0e3528 48%, #061f18 100%); }
 .luces { position: absolute; top: 0; left: 50%; translate: -50% 0; }
-.acebo { position: absolute; bottom: 0.5rem; width: 9rem; }
+.acebo { position: absolute; top: 5.5rem; width: 8rem; }
 .acebo.izq { left: 0.5rem; }
 .acebo.der { right: 0.5rem; scale: -1 1; }
+.monte { position: absolute; bottom: 0; left: 0; width: 100%; height: 5rem; }
+.arbol, .muneco, .regalos, .baston { position: absolute; bottom: 2rem; }
+.arbol { left: 2%; width: clamp(5rem, 18vw, 15rem); }
+.muneco { right: 3%; width: clamp(4rem, 13vw, 10rem); }
+.regalos { left: calc(2% + clamp(3rem, 13vw, 11rem)); bottom: 1.25rem; width: clamp(4rem, 11vw, 9rem); }
+.baston { width: clamp(1.5rem, 4vw, 3rem); bottom: 1.25rem; }
+.baston.izq { left: 27%; rotate: -12deg; }
+.baston.der { right: calc(5% + clamp(4rem, 13vw, 10rem)); rotate: 12deg; scale: -1 1; }
+/* Estrella sobre la tarjeta */
+main::before { content: ""; position: absolute; top: -2.4rem; left: 50%; width: 3.5rem; height: 3.5rem; translate: -50% 0; background: #ffd45e; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .nieve { position: absolute; inset: 0; }
 
 header { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 1.25rem; }
@@ -99,7 +109,8 @@ a { color: var(--verde); text-underline-offset: 0.2em; }
 @media (max-width: 26rem) {
   body { padding: 6rem 1rem 5rem; }
   main { padding: 1.25rem 1rem; }
-  .acebo { width: 6rem; }
+  .acebo { width: 5rem; }
+  .baston { display: none; }
   .fila > span { display: none; }
   .fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.75rem; }
 }
