@@ -107,6 +107,16 @@ function Organizar() {
     }
   }
 
+  function borrarTodo() {
+    if (!confirm("Se borran el sorteo, los participantes y las parejas. ¿Seguir?")) return;
+    localStorage.removeItem(CLAVE);
+    setSorteo(null);
+    setConfig({ nombres: "", fijos: [] });
+    setCopiados([]);
+    setError("");
+    setPestana("config");
+  }
+
   async function copiar(nombre) {
     const link = `${location.origin}${location.pathname}#${codificar(nombre, sorteo[nombre])}`;
     try {
@@ -214,6 +224,7 @@ function Organizar() {
                   </li>
                 ))}
               </ul>
+              <button className="borrar" onClick={borrarTodo}>Borrar sorteo y empezar de cero</button>
             </>
           ) : (
             <>

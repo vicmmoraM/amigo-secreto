@@ -72,6 +72,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linea); overflow-wrap: anywhere; }
 .copiar { flex: none; min-width: 8.5rem; border-color: var(--linea); font-size: 0.9rem; }
 .copiar:hover { border-color: var(--verde); background: var(--fondo-suave); }
+.borrar { width: 100%; margin-top: 1.25rem; border-color: var(--rojo); color: var(--rojo); font-weight: 600; }
+.borrar:hover { background: #fee2e2; }
 .copiar.hecho { border-color: transparent; background: #dcfce7; color: var(--verde); font-weight: 600; }
 
 [role="alert"] { margin: 1.25rem 0 -0.5rem; padding: 0.6rem 0.8rem; border-radius: 0.6rem; background: #fee2e2; color: var(--rojo-oscuro); }
