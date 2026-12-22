@@ -7,9 +7,12 @@ const git = (args, cwd) => execFileSync("git", args, { cwd, encoding: "utf8" }).
 const remoto = git(["remote", "get-url", "origin"]);
 const autor = ["user.name", "user.email"].flatMap((k) => ["-c", `${k}=${git(["config", k])}`]);
 // Usa la misma forma de autenticarse que este repositorio
-const credenciales = git(["config", "--local", "--default", "", "--get-all", "credential.helper"])
-  .split("\n")
-  .filter(Boolean);
+let credenciales = [];
+try {
+  credenciales = git(["config", "--local", "--get-all", "credential.helper"]).split("\n").filter(Boolean);
+} catch {
+  // sin configuración local: git usa la global
+}
 const auth = ["-c", "credential.helper=", ...credenciales.flatMap((h) => ["-c", `credential.helper=${h}`])];
 
 rmSync("dist/.git", { recursive: true, force: true });
