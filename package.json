@@ -2,11 +2,17 @@
   "name": "amigo-secreto",
   "private": true,
   "version": "1.0.0",
+  "description": "Sorteo de amigo secreto con un link de un solo uso para cada persona",
   "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node --test",
+    "predeploy": "npm test && npm run build",
+    "deploy": "node scripts/deploy.js"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.1",
