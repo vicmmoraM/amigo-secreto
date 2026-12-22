@@ -8,8 +8,6 @@ import "@fontsource/eb-garamond/latin-600.css";
 import "@fontsource/pinyon-script/latin-400.css";
 import "./estilos.css";
 
-const NOMBRES_INICIALES = ["Andrea", "Victor", "José", "Ken", "Nicole", "Armando", "Yuris", "Anthony", "Gabriel", "Jimmy"];
-const YA_COMPRARON = ["Armando", "Nicole"];
 const CLAVE_CONFIG = "amigo-secreto:config";
 const CLAVE = "amigo-secreto";
 
@@ -74,8 +72,8 @@ function Organizar() {
   const [config, setConfig] = useState(
     () =>
       JSON.parse(localStorage.getItem(CLAVE_CONFIG)) ?? {
-        nombres: NOMBRES_INICIALES.join("\n"),
-        fijos: YA_COMPRARON.map((de) => ({ de, para: "" })),
+        nombres: "",
+        fijos: [],
       },
   );
   useEffect(() => localStorage.setItem(CLAVE_CONFIG, JSON.stringify(config)), [config]);
@@ -142,6 +140,7 @@ function Organizar() {
               id="nombres"
               rows={Math.max(5, config.nombres.split("\n").length)}
               spellCheck={false}
+              placeholder="Escribe o pega los nombres aquí"
               value={config.nombres}
               onChange={(e) => setConfig({ ...config, nombres: e.target.value })}
             />
